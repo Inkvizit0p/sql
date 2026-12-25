@@ -71,5 +71,7 @@ from categories c
 left join products p on p.category_id = c.id
 left join reviews r on r.product_id = p.id
 group by c.id, c.name;
+
 select * from v_seller_revenue order by revenue desc limit 10;
+
 select * from v_category_stats order by products_count desc limit 10
