@@ -103,17 +103,13 @@ from generate_series(1, 1200) as g
 join o on o.rn = (g - 1) % (select count(*) from orders)
 join a on a.rn = (g - 1) % (select count(*) from addresses);
 
-select distinct c.name as category_name, p.is_active as active_flag
-from products p
-join categories c on c.id = p.category_id
-where p.is_active = true
-order by category_name;
+select distinct category_id as cat_id, is_active as active_flag
+from products;
 
 select title, price, is_active, category_id
 from products
 where (category_id in (1, 2) and price between 1000 and 5000)
-or (is_active = false and price > 8000)
-order by price desc;
+or (is_active = false and price > 8000);
 
 select title, price from products where price between 2000 and 4000 order by price;
 
@@ -124,7 +120,3 @@ select title from products where title ilike '%товар №1%' order by title;
 select id, title, coalesce(description, 'нет описания') as descr from products where description is null;
 
 select title, price from products where is_active = true order by price desc, title asc limit 20;
-
-select title, price from products where is_active = true order by price desc, id asc limit 20 offset 0;
-
-select title, price from products where is_active = true order by price desc, id asc limit 20 offset 20;
